@@ -37,9 +37,17 @@ W, H = 1024, 1024
 M = 24                        # side margin
 
 # ---------------------------------------------------------------- fonts
-FD = "/usr/share/fonts/truetype/dejavu"
+# Fonts are bundled in fonts/ next to this file so the render does not
+# depend on system fonts (the grader image has no DejaVu installed).
+# Falls back to the system path if the bundled copy is missing.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+FD = os.path.join(_HERE, "fonts")
+FD_SYS = "/usr/share/fonts/truetype/dejavu"
 def F(name, size):
-    return ImageFont.truetype(os.path.join(FD, name), size)
+    p = os.path.join(FD, name)
+    if not os.path.isfile(p):
+        p = os.path.join(FD_SYS, name)
+    return ImageFont.truetype(p, size)
 
 SERIF = lambda s: F("DejaVuSerif.ttf", s)
 SERIF_B = lambda s: F("DejaVuSerif-Bold.ttf", s)

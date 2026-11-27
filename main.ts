@@ -7,6 +7,13 @@
 // so a broken or oversized render fails loudly here instead of silently
 // submitting bad bytes.
 //
+// Fonts are bundled in fonts/ inside the repo (DejaVu, same files as the
+// system copies) — draw.py loads them from there, so the render does not
+// depend on system fonts being installed in the grader's image. That was
+// the round-1 run_completes failure: draw.py read DejaVu from the absolute
+// system path /usr/share/fonts/truetype/dejavu, which the grader image
+// does not have, so ImageFont.truetype raised and the run exited 1.
+//
 //   Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for
 //   /output:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
